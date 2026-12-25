@@ -4,11 +4,24 @@ Searchable study reference of 67 anesthesia and critical care drugs in ten chapt
 
 **[Open the reference](https://warithh.github.io/munawwara-anesthesia-drugs/)**
 
-![Chapter list and drug cards](docs/screenshot.png)
+![Drug index and drug page](docs/screenshot.png)
 
 > For study only. Follow your institution's protocol and the official drug leaflet. This is not a prescribing tool.
 
-The chapters follow the order of chapters 8 to 17 in *Morgan & Mikhail's Clinical Anesthesiology*. The whole site is one file, `index.html`, and also works when opened directly from disk.
+The chapters follow the order of chapters 8 to 17 in *Morgan & Mikhail's Clinical Anesthesiology*. It is a static page with no build step, and it also works when opened directly from disk.
+
+- **Index and page:** drugs are listed by chapter, and each drug has its own address, for example `#propofol`.
+- **Search** by name, mechanism or effect, with matches highlighted in the text.
+- **Dosage** sits in its own labelled block, and every section can be copied.
+- **Light and dark** themes, phone and desktop layouts.
+
+The drug content is in `drugs.js`; `app.js` and `styles.css` only present it.
+
+## Designer
+
+Designed and built by **Warith Al-Awadi**, university lecturer and software developer, Engineering Technical College, Najaf. [Website](https://warithh.github.io/lof9x/) · [GitHub](https://github.com/Warithh)
+
+Fonts: Readex Pro and Literata, under the SIL Open Font License (see `fonts/`).
 
 ## بالعربية
 
