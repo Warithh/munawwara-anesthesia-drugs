@@ -36,13 +36,18 @@
   }
   function drawList() {
     var s = term(), total = 0, open = current();
-    var html = Object.keys(C).map(function (k) {
-      var rows = D.filter(function (d) { return String(d[1]) === k; }).map(function (d) {
-        var how = matches(d, s);
-        if (!how) return "";
+    function item(d, note) {
+      return '<li><a href="#' + slug(d[0]) + '"' + (d === open ? ' aria-current="page"' : "") + '><span dir="ltr" lang="en">' +
+        marked(d[0]) + "</span>" + (note ? "<small>" + note + "</small>" : "") + "</a></li>";
+    }
+    /* A drug found by its name comes before the drugs that only mention it. */
+    var named = s ? D.filter(function (d) { return matches(d, s) === "name"; }) : [];
+    total = named.length;
+    var html = named.length ? "<section><h2><span>الاسم</span></h2><ul>" + named.map(function (d) { return item(d, esc(C[d[1]].ar)); }).join("") + "</ul></section>" : "";
+    html += Object.keys(C).map(function (k) {
+      var rows = D.filter(function (d) { return String(d[1]) === k && named.indexOf(d) < 0 && matches(d, s); }).map(function (d) {
         total++;
-        return '<li><a href="#' + slug(d[0]) + '"' + (d === open ? ' aria-current="page"' : "") + '><span dir="ltr" lang="en">' +
-          marked(d[0]) + "</span>" + (how === "text" ? "<small>في الشرح</small>" : "") + "</a></li>";
+        return item(d, s ? "في الشرح" : "");
       }).join("");
       return rows ? '<section><h2 id="ch-' + k + '"><b>' + k + "</b><span>" + marked(C[k].ar) + '<small dir="ltr" lang="en">' +
         marked(C[k].title) + "</small></span></h2><ul>" + rows + "</ul></section>" : "";
