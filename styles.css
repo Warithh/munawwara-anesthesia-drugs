@@ -20,8 +20,6 @@
   --mark: #ffe08a;
   --ui: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
   --read: "Literata", Georgia, serif;
-  --maker-bg: var(--drape); --maker-ink: #fff; --maker-soft: #b4d0c8; --maker-line: #2e6d62;
-  --maker-accent: #f0ab45; --maker-accent-ink: #14231f; --maker-radius: 8px; --maker-font: var(--ui); --maker-display: var(--ui);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -57,7 +55,6 @@ main:focus { outline: none; }
 .brand strong { display: block; font-weight: 600; font-size: 1.05rem; text-align: right; }
 .brand span span { color: #c3dcd5; font-size: .95rem; }
 .top-tools { display: flex; align-items: center; gap: 16px; }
-.credit { font-size: .92rem; white-space: nowrap; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,.45); padding: 10px 0; }
 #theme { background: transparent; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; width: 46px; height: 46px; display: grid; place-items: center; }
 #theme:hover { background: rgba(255,255,255,.12); }
 
@@ -120,7 +117,7 @@ article h1 { font: 600 clamp(2.3rem, 5.4vw, 4.2rem)/1.04 var(--read); letter-spa
 .desk:has(#list:empty) + .foot { display: none; }
 .foot { padding: 34px clamp(14px, 2.5vw, 32px) 44px; border-top: 1px solid var(--line); }
 .foot p { font-weight: 500; margin-bottom: 26px; }
-.foot maker-card { display: block; max-width: 1180px; margin-inline: auto; scroll-margin-top: 20px; }
+#maker { color: var(--soft); text-align: center; scroll-margin-top: 20px; }
 .toast { position: fixed; inset-inline: 0; margin: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: max-content; max-width: 90vw; background: var(--ink); color: var(--page); padding: 11px 22px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .toast.show { opacity: 1; }
 
@@ -149,7 +146,6 @@ article h1 { font: 600 clamp(2.3rem, 5.4vw, 4.2rem)/1.04 var(--read); letter-spa
 }
 @media (max-width: 520px) {
   .top { padding-inline: 14px; gap: 8px; }
-  .credit { white-space: normal; text-align: center; font-size: .82rem; line-height: 1.5; max-width: 5.500rem; padding: 0; }
   .top-tools { gap: 8px; }
   .brand strong { font-size: .88rem; }
 }
